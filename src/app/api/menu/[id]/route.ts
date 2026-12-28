@@ -1,0 +1,3 @@
+import { restaurantService } from "@/server/services/restaurantService";import { fail,ok } from "@/server/http";import { requireAdminApi } from "@/server/auth";
+export async function PATCH(req:Request,{params}:{params:Promise<{id:string}>}){const u=await requireAdminApi(req);if(u)return u;try{const {id}=await params;return ok(await restaurantService.saveMenu({...await req.json(),id:Number(id)}))}catch(e){return fail(e)}}
+export async function DELETE(req:Request,{params}:{params:Promise<{id:string}>}){const u=await requireAdminApi(req);if(u)return u;try{const {id}=await params;return ok(await restaurantService.deleteMenu(Number(id)))}catch(e){return fail(e)}}

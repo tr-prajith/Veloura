@@ -1,0 +1,494 @@
+{
+  "menu": [
+    {
+      "id": 1,
+      "name": "Charred leek & cultured cream",
+      "description": "Hazelnut, preserved lemon, garden herbs",
+      "price": 18,
+      "category": "Small Plates",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 2,
+      "name": "Scallop crudo",
+      "description": "Green strawberry, chilli oil, shiso",
+      "price": 24,
+      "category": "Small Plates",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 3,
+      "name": "Smoked beetroot",
+      "description": "Goat curd, blackberry, rye",
+      "price": 17,
+      "category": "Small Plates",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 4,
+      "name": "Garden tartare",
+      "description": "Cucumber, caper, mustard leaf",
+      "price": 16,
+      "category": "Small Plates",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 5,
+      "name": "Crisp lamb croquette",
+      "description": "Mint, fermented chilli, yoghurt",
+      "price": 21,
+      "category": "Small Plates",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 6,
+      "name": "Burrata & ember tomato",
+      "description": "Basil oil, sourdough, black pepper",
+      "price": 20,
+      "category": "Small Plates",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 7,
+      "name": "Roast pumpkin risotto",
+      "description": "Sage, aged parmesan, toasted seed",
+      "price": 28,
+      "category": "Mains",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 8,
+      "name": "Herb gnocchi",
+      "description": "Wild mushroom, spinach, pecorino",
+      "price": 29,
+      "category": "Mains",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 9,
+      "name": "Braised short rib",
+      "description": "Potato fondant, shallot, red wine",
+      "price": 39,
+      "category": "Mains",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 10,
+      "name": "Coconut aubergine",
+      "description": "Tamarind, curry leaf, jasmine rice",
+      "price": 26,
+      "category": "Mains",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 11,
+      "name": "Chicken supreme",
+      "description": "Sweetcorn, thyme jus, charred onion",
+      "price": 34,
+      "category": "Mains",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 12,
+      "name": "Coal-roasted sea bass",
+      "description": "Fennel, saffron broth, mussel",
+      "price": 36,
+      "category": "From the Fire",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 13,
+      "name": "Dry-aged duck",
+      "description": "Fig, black garlic, endive",
+      "price": 38,
+      "category": "From the Fire",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 14,
+      "name": "Ember cauliflower",
+      "description": "Sesame, date, brown butter",
+      "price": 27,
+      "category": "From the Fire",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 15,
+      "name": "Fire-roasted cabbage",
+      "description": "Cashew cream, chilli, lime",
+      "price": 25,
+      "category": "From the Fire",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 16,
+      "name": "Wood-fired lamb",
+      "description": "Rosemary, smoked garlic, jus",
+      "price": 42,
+      "category": "From the Fire",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 17,
+      "name": "Butter-poached cod",
+      "description": "Leek, clam, parsley oil",
+      "price": 37,
+      "category": "Seafood",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 18,
+      "name": "Grilled tiger prawn",
+      "description": "Citrus butter, fennel, chilli",
+      "price": 35,
+      "category": "Seafood",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 19,
+      "name": "Seared tuna",
+      "description": "Sesame, radish, ponzu",
+      "price": 33,
+      "category": "Seafood",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 20,
+      "name": "Mussel pot",
+      "description": "White wine, garlic, grilled bread",
+      "price": 31,
+      "category": "Seafood",
+      "foodType": "Non-Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 21,
+      "name": "Burnt honey tart",
+      "description": "Cr\u00e8me fra\u00eeche, sea salt",
+      "price": 14,
+      "category": "Desserts",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 22,
+      "name": "Dark chocolate cr\u00e9meux",
+      "description": "Olive oil, cacao nib, cherry",
+      "price": 15,
+      "category": "Desserts",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 23,
+      "name": "Coconut panna cotta",
+      "description": "Mango, lime, toasted coconut",
+      "price": 13,
+      "category": "Desserts",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 24,
+      "name": "Vanilla mille-feuille",
+      "description": "Caramel, almond, vanilla cream",
+      "price": 15,
+      "category": "Desserts",
+      "foodType": "Veg",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 25,
+      "name": "Veloura spritz",
+      "description": "Bergamot, bitter orange, soda",
+      "price": 12,
+      "category": "Drinks",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 26,
+      "name": "Garden tonic",
+      "description": "Cucumber, basil, lime, tonic",
+      "price": 10,
+      "category": "Drinks",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 27,
+      "name": "Espresso cloud",
+      "description": "Cold brew, vanilla, oat foam",
+      "price": 9,
+      "category": "Drinks",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1400&q=88"
+    },
+    {
+      "id": 28,
+      "name": "Blood orange fizz",
+      "description": "Orange, rosemary, sparkling water",
+      "price": 9,
+      "category": "Drinks",
+      "foodType": "Vegan",
+      "available": true,
+      "image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1400&q=88"
+    }
+  ],
+  "tables": [
+    {
+      "id": "t01",
+      "name": "T01",
+      "area": "Window",
+      "capacity": 2,
+      "deposit": 300,
+      "shape": "round",
+      "x": 12,
+      "y": 20,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t02",
+      "name": "T02",
+      "area": "Window",
+      "capacity": 4,
+      "deposit": 500,
+      "shape": "round",
+      "x": 39,
+      "y": 18,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t03",
+      "name": "T03",
+      "area": "Window",
+      "capacity": 2,
+      "deposit": 300,
+      "shape": "round",
+      "x": 70,
+      "y": 20,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t04",
+      "name": "T04",
+      "area": "Main Dining",
+      "capacity": 4,
+      "deposit": 0,
+      "shape": "square",
+      "x": 16,
+      "y": 51,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t05",
+      "name": "T05",
+      "area": "Main Dining",
+      "capacity": 6,
+      "deposit": 0,
+      "shape": "long",
+      "x": 47,
+      "y": 49,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t06",
+      "name": "T06",
+      "area": "Main Dining",
+      "capacity": 4,
+      "deposit": 0,
+      "shape": "square",
+      "x": 78,
+      "y": 51,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t07",
+      "name": "T07",
+      "area": "Garden",
+      "capacity": 4,
+      "deposit": 450,
+      "shape": "round",
+      "x": 18,
+      "y": 80,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t08",
+      "name": "T08",
+      "area": "Garden",
+      "capacity": 6,
+      "deposit": 700,
+      "shape": "round",
+      "x": 49,
+      "y": 79,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t09",
+      "name": "T09",
+      "area": "Private",
+      "capacity": 8,
+      "deposit": 1500,
+      "shape": "long",
+      "x": 78,
+      "y": 79,
+      "active": true,
+      "spaceId": "ground-floor",
+      "rotation": 0
+    },
+    {
+      "id": "t1790338487767",
+      "name": "FT01",
+      "spaceId": "space-1790338423405",
+      "area": "Main Dining",
+      "capacity": 2,
+      "deposit": 500,
+      "shape": "round",
+      "x": 43.38575595549769,
+      "y": 15,
+      "active": true,
+      "rotation": 0
+    }
+  ],
+  "reservations": [],
+  "settings": {
+    "restaurantName": "Veloura",
+    "is24Hours": false,
+    "bookingInterval": 30,
+    "minimumNoticeMinutes": 60,
+    "advanceBookingDays": 60,
+    "openingHours": {
+      "monday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "tuesday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "wednesday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "thursday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "friday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "saturday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      },
+      "sunday": {
+        "closed": false,
+        "open": "11:00",
+        "close": "23:00"
+      }
+    },
+    "reservationDurationMinutes": 90,
+    "preorderEnabled": false,
+    "preorderPayment": "restaurant",
+    "paymentRequired": false,
+    "specialDates": [],
+    "contactEmail": "reservations@example.com",
+    "contactPhone": "+91 00000 00000",
+    "currency": "INR",
+    "timezone": "Asia/Kolkata",
+    "customerCancellationEnabled": true,
+    "customerCancellationMinutes": 120
+  },
+  "spaces": [
+    {
+      "id": "ground-floor",
+      "name": "Ground Floor",
+      "description": "Main restaurant floor",
+      "active": true,
+      "order": 0,
+      "length": 12,
+      "width": 8,
+      "unit": "m"
+    },
+    {
+      "id": "space-1790338423405",
+      "name": "First Floor",
+      "description": "",
+      "active": true,
+      "order": 1,
+      "length": 12,
+      "width": 8,
+      "unit": "m"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+/* Offline service-level smoke tests. Run: node tests/smoke.cjs */
+const fs=require('fs'),path=require('path'),os=require('os'),assert=require('node:assert/strict');
+const ts=require('typescript');const Module=require('module');
+const root=path.resolve(__dirname,'..');
+const origResolve=Module._resolveFilename;
+Module._resolveFilename=function(request,parent,...rest){if(request.startsWith('@/'))request=path.join(root,'src',request.slice(2));return origResolve.call(this,request,parent,...rest)};
+require.extensions['.ts']=function(module,filename){const src=fs.readFileSync(filename,'utf8');const compiled=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;module._compile(compiled,filename)};
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'veloura-test-'));fs.mkdirSync(path.join(tmp,'data'));fs.copyFileSync(path.join(root,'data/database.json'),path.join(tmp,'data/database.json'));
+process.chdir(tmp);process.env.ADMIN_SESSION_SECRET='a-test-only-secret';delete process.env.DATABASE_URL;
+const {restaurantService}=require('../src/server/services/restaurantService.ts');
+const {updateDatabase}=require('../src/server/repositories/jsonRepository.ts');
+const {verifyManageOtp}=require('../src/server/otp.ts');
+const {createHash}=require('crypto');
+(async()=>{
+ const date=new Date(Date.now()+4*86400000).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
+ // en-CA may differ across ICU versions; normalize from ISO of future UTC day.
+ const bookingDate=/^\d{4}-\d{2}-\d{2}$/.test(date)?date:new Date(Date.now()+4*86400000).toISOString().slice(0,10);
+ await restaurantService.saveSettings({is24Hours:true,minimumNoticeMinutes:0,preorderEnabled:true,preorderPayment:'restaurant',paymentRequired:false});
+ const payload={guest:'Test Customer',email:'test@example.com',phone:'9999999999',date:bookingDate,time:'18:00',guests:2,tableId:'t01',preorderItems:[{menuId:1,quantity:2}]};
+ const db=await restaurantService.snapshot();const dish=db.menu.find(x=>x.id===1);assert(dish,'Seed dish exists');
+ const created=await restaurantService.createReservation(payload);assert(created.id.startsWith('VEL-'));assert(created.manageToken);assert.equal(created.paymentStatus,'NotRequired');assert.equal(created.foodTotal,dish.price*2);
+ assert((await restaurantService.reservedTableIds(bookingDate,'18:00')).includes('t01'));
+ await assert.rejects(restaurantService.createReservation(payload),/matching reservation|existing reservation|already reserved/);
+ const status=await restaurantService.reservationByToken(created.id,created.manageToken);assert(status.verified&&status.canCancel);
+ const wrong=await restaurantService.lookupReservation(created.id,'test@example.com');assert(!wrong.verified);
+ const hash=createHash('sha256').update(`${process.env.ADMIN_SESSION_SECRET}:${created.id}:test@example.com:123456`).digest('hex');
+ await updateDatabase(data=>{data.otpChallenges=[{reference:created.id,email:'test@example.com',hash,expiresAt:Date.now()+600000,attempts:0}]});
+ const wrongOtp=await verifyManageOtp(created.id,'test@example.com','654321');assert(!wrongOtp.verified);
+ const otp=await verifyManageOtp(created.id,'test@example.com','123456');assert(otp.verified&&otp.token);
+ await assert.rejects(restaurantService.reservationByToken(created.id,created.manageToken),/invalid/);
+ const cancelled=await restaurantService.cancelReservation(created.id,otp.token,'Changed plans');assert.equal(cancelled.status,'Cancelled');
+ assert(!(await restaurantService.reservedTableIds(bookingDate,'18:00')).includes('t01'));
+ const again=await restaurantService.createReservation(payload);assert(again.id!==created.id);
+ await restaurantService.changeReservationStatus(again.id,'Confirmed');
+ await restaurantService.changePreorderStatus(again.id,'Preparing');
+ process.env.RAZORPAY_KEY_ID='rzp_test_fake';process.env.RAZORPAY_KEY_SECRET='test_secret';
+ await restaurantService.saveSettings({paymentRequired:true,preorderEnabled:false});
+ const hold=await restaurantService.createReservation({...payload,tableId:'t02',preorderItems:[]});assert(hold.payNow>0&&hold.paymentStatus==='Pending');
+ assert((await restaurantService.reservedTableIds(bookingDate,'18:00')).includes('t02'));
+ await updateDatabase(data=>{data.reservations.find(x=>x.id===hold.id).paymentExpiresAt=new Date(Date.now()-1000).toISOString()});
+ assert(!(await restaurantService.reservedTableIds(bookingDate,'18:00')).includes('t02'));
+ await assert.rejects(restaurantService.changeReservationStatus(hold.id,'Confirmed'),/Payment must be verified/);
+ const overnight=Object.fromEntries(['monday','tuesday','wednesday','thursday','friday','saturday','sunday'].map(d=>[d,{closed:false,open:'18:00',close:'02:00'}]));
+ await restaurantService.saveSettings({paymentRequired:false,preorderEnabled:false,is24Hours:false,reservationDurationMinutes:60,openingHours:overnight});
+ const early=await restaurantService.createReservation({...payload,tableId:'t03',time:'00:30',preorderItems:[]});assert(early.id);
+ await assert.rejects(restaurantService.createReservation({...payload,tableId:'t04',time:'01:30',preorderItems:[]}),/outside opening hours/);
+ console.log('PASS: booking, preorder pricing, duplicate prevention, overlap, secure lookup, OTP recovery, cancellation, table release, admin status, payment holds, expiry, overnight opening hours');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{process.chdir(root);fs.rmSync(tmp,{recursive:true,force:true})});
